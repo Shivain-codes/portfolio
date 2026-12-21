@@ -1,0 +1,636 @@
+/* About-page measurements from the Folira reference. */
+.about-page > .section {
+  padding-block: 128px;
+}
+
+.about-page .about-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+  padding-block: 180px 128px;
+}
+
+.about-page .about-hero-intro {
+  min-width: 0;
+  padding-right: 20px;
+}
+
+.about-page .about-hero h1 {
+  font-size: 70px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.about-page .rotating-role {
+  min-height: 2.2em;
+}
+
+.about-page .about-hero-intro > p {
+  max-width: 460px;
+  margin: 32px 0;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.about-page .about-hero-intro .client-marquee {
+  margin-top: 80px;
+}
+
+.about-page .about-hero-images {
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  align-self: center;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 16px;
+  padding-left: 20px;
+}
+
+.about-page .about-hero-images > div {
+  height: 100%;
+  min-height: 0;
+  border-radius: 20px;
+}
+
+.about-page .about-hero-images > div:first-child {
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+
+.about-page .about-hero-images > div:last-child {
+  height: 50%;
+  border-radius: 16px;
+}
+
+.about-page > section.section.about-story {
+  background: #eee;
+}
+
+.about-page .about-story-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.about-page .about-story-heading,
+.about-page .about-story-statement,
+.about-page .about-story-copy {
+  width: 66%;
+  margin-left: auto;
+}
+
+.about-page .about-story-heading .section-heading {
+  max-width: 600px;
+}
+
+.about-page .about-story-statement {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 0;
+}
+
+.about-page .about-story-statement > p {
+  color: var(--muted);
+}
+
+.about-page .about-story-statement .about-statement {
+  max-width: 800px;
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.about-page .about-wide-image {
+  width: 100%;
+  aspect-ratio: 2;
+  margin: 0;
+  border-radius: 20px;
+}
+
+.about-page .about-story-copy {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 0;
+}
+
+.about-page .about-story-copy p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.about-page .about-experience-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  position: relative;
+  align-items: start;
+}
+
+.about-page .about-experience-layout::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: #e6e6e6;
+  mask-image: linear-gradient(transparent, #000 5% 95%, transparent);
+}
+
+.about-page .about-experience-intro {
+  grid-area: 1 / 2;
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  min-width: 0;
+  padding: 20px 0 0 64px;
+}
+
+.about-page .about-experience-heading > .button {
+  margin-top: 32px;
+}
+
+.about-page .about-workflow h3 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+.about-page .about-workflow p {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.about-page .about-experience-list {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+  padding: 20px 40px 40px 0;
+}
+
+.about-page .experience-perspective {
+  position: relative;
+}
+
+.about-page .experience-perspective::after {
+  content: "";
+  position: absolute;
+  right: -50px;
+  top: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 5px solid var(--paper);
+  background: #b3b3b3;
+}
+
+.about-page .experience-row {
+  max-width: 600px;
+  padding: 20px;
+  border: 0;
+}
+
+.about-page .experience-row h3 {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.about-page .experience-row small {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.about-page .experience-row p {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.about-page > section.section.about-clients {
+  color: white;
+  background: #000;
+}
+
+.about-page .about-clients-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.about-page .about-clients-heading {
+  width: 66%;
+  margin-left: auto;
+}
+
+.about-page .about-clients-heading .section-heading {
+  max-width: 600px;
+}
+
+.about-page .client-grid {
+  width: 74%;
+  margin: 0 0 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.about-page .client-grid article {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  aspect-ratio: 1;
+  gap: 6px;
+  padding: clamp(12px, 1.5vw, 24px);
+  border-radius: 16px;
+  background: radial-gradient(ellipse at top, #364253, #191d23);
+  text-align: left;
+}
+.about-page .client-grid article::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, transparent 24%, rgb(0 0 0 / 82%) 70%, #0b0c0e);
+}
+.about-page .client-grid img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+}
+.about-page .client-grid span {
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+}
+.about-page .client-grid p {
+  margin: 0;
+  color: #eee;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.about-page .stats-grid {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+  gap: 16px;
+}
+
+.about-page .stats-grid strong {
+  line-height: 1.1;
+}
+
+.about-page .stats-grid p {
+  margin-top: 16px;
+  color: #999;
+}
+
+.about-page .beliefs {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 64px;
+}
+
+.about-page .belief-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.about-page .belief-title {
+  max-width: 500px;
+}
+
+.about-page .belief-title > span {
+  color: #999;
+}
+
+.about-page .belief-card h3 {
+  margin: 4px 0 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.about-page .belief-card p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.about-page .about-values .detail-gallery {
+  gap: 16px;
+  margin: 64px 0 0;
+}
+
+.about-page .about-values .detail-gallery > div {
+  aspect-ratio: 1.32;
+  border-radius: 16px;
+}
+
+.about-page .faq {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 550px;
+  margin: 64px auto 0;
+}
+
+.about-page .faq details {
+  padding: 24px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  transition: box-shadow 0.4s;
+}
+
+.about-page .faq details[open] {
+  box-shadow: 0 20px 30px rgb(0 0 0 / 10%);
+}
+
+.about-page .faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  list-style: none;
+}
+
+.about-page .faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-page .faq summary::after {
+  content: "+";
+  flex: none;
+  width: 20px;
+  font-size: 24px;
+  line-height: 20px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.about-page .faq details[open] summary::after {
+  content: "−";
+}
+
+.about-page .faq p {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+@media (max-width: 1199.98px) {
+  .about-page > .section {
+    padding-block: 100px;
+  }
+
+  .about-page .about-hero {
+    grid-template-columns: 1fr;
+    gap: 64px;
+    padding-block: 140px 100px;
+  }
+
+  .about-page .about-hero h1 {
+    font-size: 56px;
+    letter-spacing: -0.04em;
+  }
+
+  .about-page .about-hero-intro {
+    padding: 0;
+  }
+
+  .about-page .about-hero-intro .client-marquee {
+    margin-top: 40px;
+  }
+
+  .about-page .about-hero-images {
+    max-width: none;
+    height: auto;
+    padding: 0;
+  }
+
+  .about-page .about-hero-images > div:first-child {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .about-page .about-experience-intro {
+    padding-left: 40px;
+    gap: 48px;
+  }
+
+  .about-page .about-story-statement .about-statement {
+    font-size: 26px;
+  }
+
+  .about-page .experience-row h3,
+  .about-page .about-workflow h3,
+  .about-page .belief-card h3 {
+    font-size: 22px;
+  }
+
+  .about-page .client-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-page .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 16px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .about-page .about-hero {
+    gap: 48px;
+    padding-top: 120px;
+  }
+
+  .about-page .about-hero h1 {
+    font-size: 40px;
+    line-height: 1.2;
+  }
+
+  .about-page .about-hero-images {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .about-hero-images > div {
+    border-radius: 12px;
+  }
+
+  .about-page .about-hero-images > div:last-child {
+    order: -1;
+    height: auto;
+    aspect-ratio: 2;
+    border-radius: 12px;
+  }
+
+  .about-page .about-story-inner,
+  .about-page .about-clients-inner {
+    gap: 48px;
+  }
+
+  .about-page .about-story-heading,
+  .about-page .about-story-statement,
+  .about-page .about-story-copy,
+  .about-page .about-clients-heading {
+    width: 100%;
+  }
+
+  .about-page .about-story-statement .about-statement {
+    font-size: 22px;
+  }
+
+  .about-page .about-story-copy {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+
+  .about-page .about-wide-image {
+    aspect-ratio: auto;
+    height: 500px;
+    border-radius: 12px;
+  }
+
+  .about-page .about-experience-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .about-page .about-experience-layout::before,
+  .about-page .experience-perspective::after {
+    display: none;
+  }
+
+  .about-page .about-experience-intro {
+    width: 100%;
+    position: relative;
+    top: auto;
+    padding: 20px 0 0;
+  }
+
+  .about-page .about-experience-list {
+    width: 100%;
+    padding: 0;
+    gap: 16px;
+  }
+
+  .about-page .experience-row {
+    max-width: none;
+  }
+
+  .about-page .experience-row h3,
+  .about-page .about-workflow h3,
+  .about-page .belief-card h3 {
+    font-size: 20px;
+  }
+
+  .about-page .client-grid {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-page .client-grid article {
+    aspect-ratio: auto;
+    min-height: 220px;
+  }
+
+  .about-page .client-grid p {
+    font-size: 14px;
+  }
+
+  .about-page .beliefs,
+  .about-page .faq,
+  .about-page .about-values .detail-gallery {
+    margin-top: 48px;
+  }
+
+  .about-page .belief-card {
+    position: relative;
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .about-page .belief-title {
+    width: 100%;
+    padding-right: 40px;
+  }
+
+  .about-page .belief-title > span {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+
+  .about-page .belief-card h3 {
+    margin: 0;
+  }
+
+  .about-page .about-values .detail-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .about-values .detail-gallery > div {
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .client-grid article,
+  .about-page .faq details {
+    transition: none;
+  }
+}
+
+.about-page .client-grid article { background: var(--community-bg, #24292f); }
+.about-page .client-grid article[data-community="atlassian-badge"] { --community-bg: #0052cc; }
+.about-page .client-grid article[data-community="googlecloud"] { --community-bg: #e8f0fe; }
+.about-page .client-grid article[data-community="amazonwebservices"] { --community-bg: #e9edf1; }
+.about-page .client-grid article[data-community="harvard"] { --community-bg: #65172b; }
+.about-page .client-grid article[data-community="cisco"] { --community-bg: #06374c; }
+.about-page .client-grid img {
+  inset: 5% 20% auto;
+  width: 60%;
+  height: 55%;
+  object-fit: contain;
+}
+.about-page .client-grid article::before {
+  background: linear-gradient(transparent 48%, rgb(0 0 0 / 78%) 74%, rgb(0 0 0 / 88%));
+}

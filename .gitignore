@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# local tooling and generated working files
+output/
+.playwright-mcp/
+.kiro/
+
+# OS / editor
+.DS_Store
+.vscode/
+npm-debug.log*
