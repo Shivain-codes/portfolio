@@ -10,13 +10,13 @@ export const projects = [
     client: "CS50 Final Project",
     category: "AI Product",
     label: "AI heat-safety copilot",
-    image: "/folira/JnG5beost2YatZeFu9f9qflBM0E.png",
+    image: "/images/sola/pouches.webp",
     link: "https://www.shiviverse.in",
     gallery: [
-      "/folira/JFDlVhbynzZbHKLdCAkWnBacMs.png",
-      "/folira/RtCITuR2RLHSyd8VjVjaCQDzM.png",
-      "/folira/Ypj2HdoAR7WmQxfrpnFrC87ahs.png",
-      "/folira/tCYLCGlLnVAywoxwldZx41S1eE.png",
+      "/images/sola/feedback-original.png",
+      "/images/sola/haze.webp",
+      "/images/sola/dashboard.png",
+      "/images/sola/linkedin.png",
     ],
     sections: [
       [
@@ -126,13 +126,13 @@ export const projects = [
     client: "Atlassian Ecosystem",
     category: "Enterprise",
     label: "Jira, Confluence & JSM automation",
-    image: "/folira/QAaRLcMMiGwXstPFfWsaULI4H5s.png",
+    image: "/images/forge-cover.webp",
     link: "https://github.com/Shivain-codes",
     gallery: [
-      "/folira/2FMHYBVsAfYIhPKje2LWam0YnzU.png",
-      "/folira/61GcCuozgp7fbFb24NdSR9EC9VA.png",
-      "/folira/SzjFXUY1x6vnxLmLO3GR6COuBw.png",
-      "/folira/IAzchsKNEpCRlVBNH9gm2zxag0M.png",
+      "/images/aura-workflow.png",
+      "/images/veronica-workflow.png",
+      "/images/confluence-campaign.png",
+      "/images/meeting-notes.png",
     ],
     sections: [
       [
@@ -184,10 +184,10 @@ export const projects = [
     client: "Faculty-Guided Research",
     category: "Research",
     label: "Market microstructure & execution research",
-    image: "/folira/yvaxkMMXh26b1c0HcnRgQxBeYE.png",
+    image: "/images/services/quantitative-research-team.png",
     link: "https://www.linkedin.com/in/shivain-gupta-827772346/",
     gallery: [
-      "/folira/SzjFXUY1x6vnxLmLO3GR6COuBw.png",
+      "/folira/yvaxkMMXh26b1c0HcnRgQxBeYE.png",
       "/folira/1ogjMPM58Nxyx6syJuviRzxcC40.png",
       "/folira/apfElWXrh1VhaidicTIb6GJs.png",
       "/folira/RtCITuR2RLHSyd8VjVjaCQDzM.png",
@@ -242,13 +242,13 @@ export const projects = [
     client: "AWS Community",
     category: "Leadership",
     label: "Student developer community",
-    image: "/folira/JNy2jKbRO4prROxIHwF6p0zWDU8.png",
+    image: "/images/aws-student-builder-group/0592.webp",
     link: "https://builder.aws.com/community/@veronica9",
     gallery: [
-      "/folira/Umb3FjAnLvXqDW4LKwMN5KDyNo.png",
-      "/folira/61GcCuozgp7fbFb24NdSR9EC9VA.png",
-      "/folira/Ypj2HdoAR7WmQxfrpnFrC87ahs.png",
-      "/folira/iluFdS4mdGYx5Dz9Do7vPxF5Tek.png",
+      "/images/aws-student-builder-group/0584.webp",
+      "/images/aws-student-builder-group/0587.webp",
+      "/images/aws-student-builder-group/0588.webp",
+      "/images/aws-student-builder-group/0590.webp",
     ],
     sections: [
       [
@@ -300,13 +300,13 @@ export const projects = [
     client: "Harvard · Google · Atlassian · Cisco",
     category: "Education",
     label: "Courses, credentials & experiments",
-    image: "/folira/rYS2O5aOXsKwm6ewGRjK9jAUEg4.png",
+    image: "/folira/hhksUzL2ZH4PUrrDsVSC968WIJ4.png",
     link: "https://www.linkedin.com/in/shivain-gupta-827772346/",
     gallery: [
-      "/folira/JFDlVhbynzZbHKLdCAkWnBacMs.png",
-      "/folira/apfElWXrh1VhaidicTIb6GJs.png",
-      "/folira/1ogjMPM58Nxyx6syJuviRzxcC40.png",
+      "/folira/a4uTtNLMCPDJkjdUsXIJPyJkDc.png",
+      "/folira/RtCITuR2RLHSyd8VjVjaCQDzM.png",
       "/folira/Rxiaz6u98ikT2J0zE5soi1m5sc.png",
+      "/folira/qkEG6GZEehNkgFl67TYeKPyJYo.png",
     ],
     sections: [
       [
@@ -368,7 +368,7 @@ export const worksStrip = [
   {
     title: "Quantitative Research",
     subtitle: "Market microstructure & execution research",
-    image: "/folira/yvaxkMMXh26b1c0HcnRgQxBeYE.png",
+    image: "/images/services/quantitative-research-team.png",
   },
 ];
 
@@ -533,7 +533,7 @@ export const plans = [
 export const testimonials = [
   {
     quote:
-      "His growth showed up in the work itself, the opportunity canvas he built was proof. I’m glad I can help in a small way! Very proud of what you have built and your dedication never fails to impress me!",
+      "I’m truly delighted we connected, and our conversations serve as valuable reminders of my accomplishments over the past 18 years in my career. They reignite my confidence and provide me with renewed assurance.\n\nThis has undoubtedly been a highlight of my career break, and I hope we can continue to connect and share ideas.",
     name: "Felicia Huang",
     role: "Client Manager at Microsoft",
     image: "/images/felicia-huang.jpg",
@@ -607,7 +607,7 @@ export const posts = [
     category: "Projects",
     date: "2026",
     readTime: "4 min read",
-    image: "/folira/a4uTtNLMCPDJkjdUsXIJPyJkDc.png",
+    image: "/images/sola/pouches.webp",
     source: "https://www.linkedin.com/feed/update/urn:li:activity:7516011936585703424/",
     sections: [
       [

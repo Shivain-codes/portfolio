@@ -262,13 +262,6 @@
   background: radial-gradient(ellipse at top, #364253, #191d23);
   text-align: left;
 }
-.about-page .client-grid article::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(to bottom, transparent 24%, rgb(0 0 0 / 82%) 70%, #0b0c0e);
-}
 .about-page .client-grid img {
   position: absolute;
   inset: 0;
@@ -281,13 +274,13 @@
   object-position: center;
 }
 .about-page .client-grid span {
-  color: white;
+  color: var(--community-ink, white);
   font-size: 16px;
   font-weight: 600;
 }
 .about-page .client-grid p {
   margin: 0;
-  color: #eee;
+  color: var(--community-ink, #eee);
   font-size: 15px;
   line-height: 1.35;
 }
@@ -620,9 +613,9 @@
 }
 
 .about-page .client-grid article { background: var(--community-bg, #24292f); }
-.about-page .client-grid article[data-community="atlassian-badge"] { --community-bg: #0052cc; }
-.about-page .client-grid article[data-community="googlecloud"] { --community-bg: #e8f0fe; }
-.about-page .client-grid article[data-community="amazonwebservices"] { --community-bg: #e9edf1; }
+.about-page .client-grid article[data-community="atlassian"] { --community-bg: #0052cc; }
+.about-page .client-grid article[data-community="googlecloud"] { --community-bg: #e8f0fe; --community-ink: #202b3b; }
+.about-page .client-grid article[data-community="amazonwebservices"] { --community-bg: #e9edf1; --community-ink: #202b3b; }
 .about-page .client-grid article[data-community="harvard"] { --community-bg: #65172b; }
 .about-page .client-grid article[data-community="cisco"] { --community-bg: #06374c; }
 .about-page .client-grid img {
@@ -631,6 +624,15 @@
   height: 55%;
   object-fit: contain;
 }
-.about-page .client-grid article::before {
-  background: linear-gradient(transparent 48%, rgb(0 0 0 / 78%) 74%, rgb(0 0 0 / 88%));
+
+.about-story-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: clamp(32px, 5vw, 64px) 0;
+  border-radius: 20px;
+}
+
+.about-page .client-grid article[data-community="atlassian"] img {
+  filter: brightness(0) invert(1);
 }

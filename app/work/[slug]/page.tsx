@@ -76,15 +76,16 @@ export default async function Project({
           {p.sections.map((blocks, i) => (
             <div key={i}>
               <RichContent blocks={blocks} />
-              <div className={p.slug === "ryvo" && i === 1 ? "detail-gallery detail-gallery--screenshots" : "detail-gallery"}>
+              <div className={(p.slug === "ryvo" || p.slug === "sola") && i === 1 ? "detail-gallery detail-gallery--screenshots" : p.slug === "forge-apps" ? "detail-gallery detail-gallery--workflows" : "detail-gallery"}>
                 {p.gallery.slice(i * 2, i * 2 + 2).map((src) => (
-                  <div key={src}>
+                  <div key={src} style={src === "/images/sola/feedback-original.png" ? { backgroundColor: "white" } : undefined}>
                     <Image
                       src={src}
                       alt={`${p.title} project imagery`}
                       fill
                       sizes="45vw"
-                      className="cover"
+                      className={src === "/images/sola/linkedin.png" ? "cover cover--felicia-comment" : "cover"}
+                      style={src === "/images/sola/feedback-original.png" ? { objectFit: "contain" } : undefined}
                     />
                   </div>
                 ))}

@@ -84,7 +84,7 @@ export function Testimonials() {
                 </div>
                 <blockquote>
                   <span aria-hidden="true">”</span>
-                  {t.quote}
+                  <div style={{ whiteSpace: "pre-line" }}>{t.quote}</div>
                 </blockquote>
               </motion.figure>
             );

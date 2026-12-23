@@ -103,7 +103,7 @@ export function Hero() {
               aria-hidden="true"
             >
               <Image
-                src="/folira/1vBuykJeAiLWRMSdY1dQptRSo.png"
+                src="/images/shivain-service-graph.webp"
                 alt=""
                 fill
                 loading="eager"

@@ -2,7 +2,6 @@ import {
   RotatingRole,
   ExperienceReveal,
   AnimatedStat,
-  ParallaxImage,
 } from "@/components/about-motion";
 import { Reveal } from "@/components/reveal";
 import Image from "next/image";
@@ -47,7 +46,7 @@ const experiences = [
 
 const communities = [
   {
-    logo: "/images/communities/atlassian-badge.webp",
+    logo: "/images/communities/atlassian.svg",
     name: "Atlassian · Forge & JSM",
     description: "Four SaaS apps across Jira, Confluence, and Jira Service Management.",
   },
@@ -161,8 +160,8 @@ export default function About() {
           </div>
           <div>
             <Image
-              src="/folira/yvaxkMMXh26b1c0HcnRgQxBeYE.png"
-              alt="Botanical editorial study"
+              src="/images/about-pink-collage.webp"
+              alt="Shivain and two women in a pink portrait collage" style={{ objectFit: "contain", backgroundColor: "#f1cff2" }}
               fill
               sizes="25vw"
               className="cover"
@@ -185,15 +184,13 @@ export default function About() {
             discipline to make it reliable.
           </h3>
         </div>
-        <ParallaxImage>
-          <Image
-            src="/folira/bg90xKt959PXOTphpNCl0tuSDJo.png"
-            alt="Rolling out yoga mat"
-            fill
-            sizes="90vw"
-            className="cover"
-          />
-        </ParallaxImage>
+        <Image
+          src="/images/about-blue-banner.webp"
+          alt="Shivain Gupta smiling on a pale blue dotted background"
+          width={2508}
+          height={1254}
+          className="about-story-portrait"
+        />
         <div className="about-block about-story-copy">
           <p>
             I&apos;m driven by intellectual curiosity, mathematical reasoning,
@@ -297,13 +294,13 @@ export default function About() {
         </div>
         <div className="detail-gallery">
           {[
-            "H7Nq8hqFcwSPZyzyWzDuEHAjOU.png",
-            "GYo2HArVHQv1mCOdF4g72pKs.png",
-          ].map((src) => (
+            { src: "/images/about-pink-collage.webp", alt: "Shivain and two women in a pink portrait collage" },
+            { src: "/images/about-yellow-portrait.webp", alt: "Shivain smiling beside a speech bubble on a yellow background" },
+          ].map(({ src, alt }) => (
             <div key={src}>
               <Image
-                src={`/folira/${src}`}
-                alt="Editorial study"
+                src={src}
+                alt={alt}
                 fill
                 sizes="45vw"
                 className="cover"

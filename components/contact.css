@@ -24,7 +24,8 @@
 .contact-reveal .contact-intro {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  align-items: flex-start;
   width: 32%;
   min-height: 0;
   gap: 40px;
@@ -101,7 +102,7 @@
 
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .contact-reveal .contact-grid { align-items: stretch; }
-  .contact-reveal .contact-intro { min-height: 627px; }
+  
   .contact-reveal .contact-form { width: 57%; }
   .contact-reveal .contact-form label:nth-child(-n + 4) { grid-column: 1 / -1; }
   .contact-reveal .contact-intro h2 { font-size: 48px; }
@@ -117,6 +118,7 @@
     -webkit-mask-image: none !important;
   }
   .contact-reveal .contact-grid { flex-direction: column; gap: 64px; }
+  .contact-reveal .contact-media { width: 100%; }
   .contact-reveal .contact-intro { width: 100%; min-height: 0; gap: 40px; }
   .contact-reveal .contact-intro-copy p { font-size: 14px; }
   .contact-reveal .contact-form { width: 100%; grid-template-columns: 1fr; }

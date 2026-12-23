@@ -532,6 +532,18 @@ summary:focus-visible {
   max-width: 150px;
   object-fit: contain;
 }
+.marquee-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-weight: 600;
+  color: #17191c;
+}
+.marquee-brand img {
+  height: 24px;
+  filter: grayscale(1);
+}
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -1100,12 +1112,15 @@ summary:focus-visible {
   color: #fff;
 }
 .footer-name {
-  font-size: 19.4vw;
+  text-align: center;
+  font-size: 16.5vw;
+  text-indent: -0.09em;
+  padding-bottom: 0.12em;
   white-space: nowrap;
   font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 0.9;
-  margin: 120px -1vw -20px;
+  margin: 120px 0 0;
   color: #e8e8e8;
 }
 .page-main {
@@ -1926,7 +1941,6 @@ summary:focus-visible {
   }
   .footer-name {
     margin-top: 70px;
-    margin-bottom: -5px;
   }
   .page-main {
     padding-top: 120px;
@@ -3015,3 +3029,8 @@ img.personal-portrait {
 
 .detail-gallery.detail-gallery--screenshots > div { aspect-ratio: 1.56; background: white; }
 .detail-gallery--screenshots .cover { object-fit: contain; }
+.detail-gallery--screenshots .cover--felicia-comment { object-fit: cover; object-position: center bottom; }
+
+.detail-gallery--workflows > div {
+  aspect-ratio: 16 / 9;
+}

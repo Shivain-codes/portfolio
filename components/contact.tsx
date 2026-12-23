@@ -1,11 +1,10 @@
 "use client";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { SquarePen } from "lucide-react";
 import "./contact.css";
 export function Contact() {
-  const [submitted, setSubmitted] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [phone, setPhone] = useState(false);
@@ -37,13 +36,20 @@ export function Contact() {
       query.removeEventListener("change", updatePhone);
     };
   }, []);
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    console.log(
-      "Portfolio inquiry:",
-      Object.fromEntries(new FormData(e.currentTarget)),
-    );
-    setSubmitted(true);
+  function composeEmail(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const subject = String(fields.get("reason"));
+    const body = [
+      String(fields.get("message")),
+      "",
+      String(fields.get("name")),
+      String(fields.get("email")),
+      ...["School or organization", "Role", "Area of interest", "Project or topic"]
+        .filter(label => fields.get(label))
+        .map(label => `${label}: ${fields.get(label)}`),
+    ].filter(Boolean).join("\n");
+    window.location.href = `mailto:shivaingupta999@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
   return (
     <section ref={sectionRef} id="contact" className="contact-section contact-reveal">
@@ -66,11 +72,8 @@ export function Contact() {
       >
         <div className="contact-intro">
           <div className="contact-intro-copy">
-          <h2>Get in touch.</h2>
-          <p>
-            Have a project, research idea, or opportunity in mind? I&apos;d love to
-            hear from you.
-          </p>
+            <h2>Get in touch.</h2>
+            <p>Curious about one of my projects? I’d love to hear your questions, feedback, or ideas for what I could explore next.</p>
           </div>
           <div className="contact-media">
           <div className="contact-picture">
@@ -82,102 +85,57 @@ export function Contact() {
               className="cover personal-portrait"
             />
           </div>
-          <div className="contact-actions">
-            <a href="mailto:shivaingupta999@icloud.com" className="button button-white">
-              <SquarePen size={20} />
-              Send a message
-            </a>
-          </div>
+            <div className="contact-actions">
+              <a href="mailto:shivaingupta999@gmail.com" className="button button-white">
+                <SquarePen size={20} aria-hidden="true" /> Email me directly
+              </a>
+            </div>
           </div>
         </div>
-        <form onSubmit={submit} className="contact-form">
-          <label>
-            Name
-            <input
-              name="name"
-              autoComplete="name"
-              required
-              placeholder="Your name"
-            />
+        <form className="contact-form" onSubmit={composeEmail}>
+          <label>Name<input name="name" autoComplete="name" placeholder="Your name" required /></label>
+          <label>Email<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
+          <label>School or organization (optional)
+            <input name="School or organization" autoComplete="organization" placeholder="Where you study or work" />
           </label>
-          <label>
-            Email
-            <input
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              placeholder="you@company.com"
-            />
-          </label>
-          <label>
-            Company / Website
-            <input
-              name="company"
-              autoComplete="organization"
-              placeholder="Company, product, or URL"
-            />
-          </label>
-          <label>
-            Project stage
-            <select name="projectStage">
-              {[
-                "Idea / discovery",
-                "MVP / early product",
-                "Live product redesign",
-                "Design system scale-up",
-              ].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
+          <label>Your role (optional)
+            <select name="Role" defaultValue="">
+              <option value="">Choose a role</option>
+              <option>Student</option>
+              <option>Engineer</option>
+              <option>Researcher or educator</option>
+              <option>Community organizer</option>
+              <option>Recruiter</option>
+              <option>Other</option>
             </select>
           </label>
-          <label className="wide">
-            Service needed
-            <select name="service">
-              {[
-                "Software Engineering",
-                "AI & Machine Learning",
-                "Atlassian Forge",
-                "Quantitative Research",
-              ].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
+          <label className="wide">Reason for reaching out
+            <select name="reason" defaultValue="Say hello">
+              <option>Say hello</option>
+              <option>Ask about a project</option>
+              <option>Share feedback</option>
+              <option>Discuss research</option>
+              <option>Explore a collaboration</option>
+              <option>Share an internship opportunity</option>
+              <option>Invite me to a community event</option>
             </select>
           </label>
-          <label>
-            Budget range
-            <select name="budget">
-              {["Under $5k", "$5k–$10k", "$10k–$25k", "$25k+"].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
+          <label>Area of interest (optional)
+            <select name="Area of interest" defaultValue="">
+              <option value="">Choose an area</option>
+              <option>Software engineering</option>
+              <option>AI and machine learning</option>
+              <option>Quantitative research</option>
+              <option>Open source</option>
             </select>
           </label>
-          <label>
-            Timeline
-            <select name="timeline">
-              {["ASAP", "This month", "Next 1–3 months", "Flexible"].map(
-                (x) => (
-                  <option key={x}>{x}</option>
-                ),
-              )}
-            </select>
+          <label>Project or topic (optional)
+            <input name="Project or topic" placeholder="e.g. Sola or quantitative research" />
           </label>
-          <label className="wide">
-            Project notes
-            <textarea
-              name="notes"
-              required
-              placeholder="Tell me about the product, audience, goals, and what success should look like."
-            />
+          <label className="wide">Your message
+            <textarea name="message" placeholder="What would you like to talk about?" required />
           </label>
-          <button className="button" type="submit">
-            Send inquiry
-          </button>
-          <p role="status" className="form-status">
-            {submitted
-              ? "Demo only — your inquiry was logged locally, not sent."
-              : ""}
-          </p>
+          <button className="button" type="submit">Continue in email</button>
         </form>
       </motion.div>
       </motion.div>

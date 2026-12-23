@@ -40,10 +40,7 @@ export function Footer() {
                 <RollingText text="Home" />
               </Link>
               <Link href="/work">
-                <RollingText text="Works" />
-              </Link>
-              <Link href="/#service">
-                <RollingText text="Services" />
+                <RollingText text="Work" />
               </Link>
               <Link href="/#pricing">
                 <RollingText text="Collaborate" />
@@ -66,7 +63,7 @@ export function Footer() {
         <Reveal className="footer-bottom">
           <div>
             <span>Email</span>
-            <a href="mailto:shivaingupta999@icloud.com">shivaingupta999@icloud.com</a>
+            <a href="mailto:shivaingupta999@gmail.com">shivaingupta999@gmail.com</a>
           </div>
           <div className="socials">
             <a href="https://github.com/Shivain-codes" aria-label="GitHub">
