@@ -1,8 +1,6 @@
-# Folira portfolio recreation
+# portfolio 
 
 Run `npm install` and `npm run dev`, then open http://localhost:3000. `npm run build` creates the production build; `npm start` serves it.
-
-The homepage, About, Works, Blog, six case studies, and six articles use local media in `public/folira`. Content and imagery are drawn from https://folira.framer.media.
 
 ## Motion
 
