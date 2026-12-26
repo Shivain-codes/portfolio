@@ -8,6 +8,8 @@ export function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [phone, setPhone] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [statusText, setStatusText] = useState("");
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -36,20 +38,27 @@ export function Contact() {
       query.removeEventListener("change", updatePhone);
     };
   }, []);
-  function composeEmail(event: FormEvent<HTMLFormElement>) {
+  async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const subject = String(fields.get("reason"));
-    const body = [
-      String(fields.get("message")),
-      "",
-      String(fields.get("name")),
-      String(fields.get("email")),
-      ...["School or organization", "Role", "Area of interest", "Project or topic"]
-        .filter(label => fields.get(label))
-        .map(label => `${label}: ${fields.get(label)}`),
-    ].filter(Boolean).join("\n");
-    window.location.href = `mailto:shivaingupta999@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    setStatus("sending");
+    setStatusText("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+      form.reset();
+      setStatus("sent");
+      setStatusText("Thanks! Your message was sent. I'll get back to you soon.");
+    } catch (error) {
+      setStatus("error");
+      setStatusText(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+    }
   }
   return (
     <section ref={sectionRef} id="contact" className="contact-section contact-reveal">
@@ -92,7 +101,7 @@ export function Contact() {
             </div>
           </div>
         </div>
-        <form className="contact-form" onSubmit={composeEmail}>
+        <form className="contact-form" onSubmit={sendMessage}>
           <label>Name<input name="name" autoComplete="name" placeholder="Your name" required /></label>
           <label>Email<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
           <label>School or organization (optional)
@@ -135,7 +144,17 @@ export function Contact() {
           <label className="wide">Your message
             <textarea name="message" placeholder="What would you like to talk about?" required />
           </label>
-          <button className="button" type="submit">Continue in email</button>
+          <input
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+          />
+          <button className="button" type="submit" disabled={status === "sending"}>
+            {status === "sending" ? "Sending…" : "Send message"}
+          </button>
+          <p className="form-status" data-state={status} role="status" aria-live="polite">{statusText}</p>
         </form>
       </motion.div>
       </motion.div>

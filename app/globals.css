@@ -3034,3 +3034,84 @@ img.personal-portrait {
 .detail-gallery--workflows > div {
   aspect-ratio: 16 / 9;
 }
+
+/* ===== Mobile & touch polish ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button, summary, select, input, textarea, [role="button"] { touch-action: manipulation; }
+
+/* Comfortable tap targets (>= 44px) on touch devices. */
+@media (pointer: coarse), (max-width: 809.98px) {
+  .button,
+  .hero-scroll,
+  button.hero-scroll,
+  .showcase-controls button,
+  .testimonial-pagination button,
+  .menu-toggle,
+  .menu-close {
+    min-height: 44px;
+  }
+  .showcase-controls button,
+  .testimonial-pagination button {
+    min-width: 44px;
+  }
+  .footer-links a,
+  .mobile-menu nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .process-section .conversation-evidence {
+    min-height: 44px;
+    padding: 8px 0;
+  }
+  .process-section .process-screenshot .screenshot-caption {
+    padding: 8px 0 0;
+  }
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea,
+  .newsletter input {
+    min-height: 48px;
+  }
+  details > summary { min-height: 44px; }
+}
+
+@media (max-width: 809.98px) {
+  /* Readable small print (nothing under 13px) and no iOS zoom-on-focus. */
+  section.process-section .conversation-context,
+  .process-section .process-screenshot .screenshot-caption,
+  .process-section .conversation-evidence,
+  .hero-caption .hero-profession,
+  .badge {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  input, select, textarea { font-size: 16px; }
+  .contact-reveal .contact-form > button,
+  .contact-reveal .contact-actions .button {
+    min-height: 52px;
+  }
+  /* Long words/URLs never push the layout sideways. */
+  h1, h2, h3, p, li, blockquote, a { overflow-wrap: break-word; }
+}
+
+@media (max-width: 809.98px) {
+  .process-section .process-conversation span,
+  .process-section .conversation-source {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .footer-bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

@@ -99,6 +99,15 @@
 .contact-reveal .form-status:empty {
   display: none;
 }
+.contact-reveal .form-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.contact-reveal .form-status[data-state="sent"] { color: #7ee2a0; }
+.contact-reveal .form-status[data-state="error"] { color: #ff8a8a; }
+.contact-reveal .contact-form > button:disabled { opacity: 0.6; cursor: wait; }
 
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .contact-reveal .contact-grid { align-items: stretch; }

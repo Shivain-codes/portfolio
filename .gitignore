@@ -24,3 +24,11 @@ output/
 .DS_Store
 .vscode/
 npm-debug.log*
+/dist/
+.vinext/
+.cloudflare/
+
+# Cloudflare local secrets
+.dev.vars
+.dev.vars.*
+.wrangler/
