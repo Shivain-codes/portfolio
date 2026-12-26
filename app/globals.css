@@ -3115,3 +3115,62 @@ a, button, summary, select, input, textarea, [role="button"] { touch-action: man
     min-height: 44px;
   }
 }
+
+/* ===== iPad / touch-tablet polish ===== */
+@media (pointer: coarse) {
+  /* Header navigation: finger-sized links and CTA */
+  .desktop-nav > a:not(.button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 6px;
+  }
+  .desktop-nav .button { min-height: 44px; }
+
+  /* Carousel arrows: 44px circles */
+  .showcase-controls button { width: 44px; height: 44px; }
+
+  /* Small print stays readable on tablets too */
+  section.process-section .conversation-context,
+  .process-section .process-screenshot .screenshot-caption,
+  .process-section .conversation-evidence,
+  .process-section .process-conversation span,
+  .process-section .conversation-source,
+  .hero-caption .hero-profession,
+  .badge {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
+/* Touch screens can't hover: remove stuck hover states and show hidden info. */
+@media (hover: none) {
+  .service-card:hover { transform: none; }
+  .project-hover {
+    opacity: 1;
+    background: linear-gradient(to top, #000000b8 0%, #00000000 62%);
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+
+@media (pointer: coarse) {
+  .back-link,
+  .footer-bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* iPad Safari zooms into any field under 16px when focused. */
+@media (pointer: coarse) {
+  input, select, textarea,
+  .contact-reveal .contact-form input,
+  .contact-reveal .contact-form select,
+  .contact-reveal .contact-form textarea,
+  .newsletter input {
+    font-size: 16px !important;
+  }
+}
